@@ -24,3 +24,4 @@ test('HTTP bootstrap, refresh and assets work in demo mode without fake fixtures
  }finally{await new Promise(resolve=>server.close(resolve));}
 });
 test('provider cancellation state is preserved',()=>{const r=normalizeProviderPayload({games:[{id:'cancelled',number:1,round:1,sport:'soccer',status:'취소'}]});assert.equal(r.games[0].status,'취소');});
+test('malformed provider responses are rejected before processing',()=>{for(const raw of [{error:'upstream failed'},{games:[null]},{games:[[]]}])assert.throws(()=>normalizeProviderPayload(raw),/경기 목록 형식 오류/);});
