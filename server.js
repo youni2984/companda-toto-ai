@@ -307,7 +307,8 @@ function intelligenceRoundStats(){
 function demoPayload(){return {source:'DEMO',warning:'실시간 공급 API를 연결해야 실제 경기를 표시합니다.',meta:{year:null,round:null,provider:'DEMO',model:{version:MODEL_VERSION}},games:[]};}
 function normalizeProviderPayload(raw){
   if(!raw||typeof raw!=='object') throw new Error('공급 API 응답이 JSON 객체가 아닙니다.');
-  const rows=Array.isArray(raw.games)?raw.games:Array.isArray(raw.rows)?raw.rows:[];
+  const rows=Array.isArray(raw.games)?raw.games:Array.isArray(raw.rows)?raw.rows:null;
+  if(!rows||rows.some(g=>!g||typeof g!=='object'||Array.isArray(g))) throw new Error('공급 API 경기 목록 형식 오류');
   mergeProviderLedger(raw);
   const archive=raw.history?.rows ?? raw.history?.games ?? [];
   const historyCoverage=raw.history?.coverage ?? {};
